@@ -1,12 +1,14 @@
-// الصق هذا الكود في Google Apps Script داخل الشيت (Extensions > Apps Script)
-// ثم Deploy > New deployment > Web app ← Execute as: Me ، Who has access: Anyone
-// وضع رابط /exec في site.config.json (sheetUrl). بعد أي تعديل على الكود انشر "New version".
+// يُلصق في نفس Google Sheet الخاص بموهبة (Extensions > Apps Script) ثم Deploy > New version
+// بيانات القدرات تصل في ورقتين مستقلتين: qodrat-register و qodrat-results
 const H = {
-  register: ['name','phone','grade','gradeLabel'],
-  results:  ['name','phone','grade','gradeLabel','examId','title','branch','skill','score','total','secs','minutes']
+  'register': ['name','phone','grade','gradeLabel'],
+  'results':  ['name','phone','grade','gradeLabel','examId','title','branch','skill','score','total','secs','minutes'],
+  'qodrat-register': ['name','phone','grade','gradeLabel'],
+  'qodrat-results':  ['name','phone','grade','gradeLabel','examId','title','branch','skill','score','total','secs','minutes']
 };
 function doPost(e) {
-  const p = e.parameter, name = p['form-name'] === 'results' ? 'results' : 'register';
+  const p = e.parameter;
+  const name = H[p['form-name']] ? p['form-name'] : 'register';
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(name);
   if (!sh) { sh = ss.insertSheet(name); sh.appendRow(['time'].concat(H[name])); }

@@ -2702,12 +2702,16 @@ function register(){let nm=$('nm').value.trim(),ph=$('ph').value.replace(/[٠-٩
  if(!ok)return;student={name:nm,phone:ph,grade:gr,gradeLabel:gr};
  try{localStorage.setItem('qodrat-student',JSON.stringify(student))}catch(e){}
  send('qodrat-register',{});showHome()}
+const GUIDE={'الجبر':'ركّز على حل المعادلات من الدرجة الأولى والثانية وتبسيط العبارات الجبرية.','الهندسة':'راجع قوانين المساحات والمحيطات والزوايا وطبّقها على أشكال مركبة.','النسب المئوية':'تدرّب على الخصم والربح والزيادة والنقصان بالنسبة المئوية.','الإحصاء':'راجع المتوسط والوسيط والمنوال وقراءة الجداول.','السرعة':'تدرّب على علاقة المسافة والسرعة والزمن والتحويل بين الوحدات.','الأنماط':'تدرّب على اكتشاف قاعدة النمط العددي والفروق بين الحدود.','الحساب':'قوِّ العمليات على الكسور والنسب والتناسب والمسائل الحياتية.','تفسير البيانات':'تدرّب على قراءة الجداول والرسوم واستخراج النسب والمقارنات.','التناظر اللفظي':'حدّد نوع العلاقة أولًا: جزء من كل، أداة ووظيفة، مكان، سبب ونتيجة.','إكمال الجمل':'اقرأ الجملة كاملة وجرّب كل خيار في الفراغ قبل الاختيار.','الخطأ السياقي':'ابحث عن الكلمة التي تناقض معنى بقية الجملة.','المفردات':'وسّع حصيلتك بمعاني الكلمات وأضدادها من سياق الجملة.','الاستيعاب':'اقرأ الأسئلة أولًا ثم النص، وميّز الفكرة الرئيسة من التفاصيل.','استيعاب المقروء':'اقرأ الأسئلة أولًا ثم النص، وميّز الفكرة الرئيسة من التفاصيل.'};
+function skillLevels(){try{return JSON.parse(localStorage.getItem('qodrat-skill-levels'))||{}}catch(e){return{}}}
+function needText(pct){return pct>=80?'مستوى ممتاز — حافظ عليه بتدريب أسبوعي قصير.':pct>=55?'مستوى متوسط — تحتاج تدريبًا إضافيًا على هذه المهارة لرفع سرعتك ودقتك.':'يحتاج تأسيسًا — ابدأ بمراجعة أساسيات المهارة ثم تدريبات متدرجة.'}
 function skills(branch){const m={};DATA[branch].forEach(q=>{(m[q.skill]=m[q.skill]||[]).push(q)});return m}
 function showHome(){$('reg').hidden=true;$('home').hidden=false;
  $('hi').textContent='أهلًا '+student.name+' — '+student.grade;
  [['quant','quantSkills'],['verbal','verbalSkills']].forEach(([b,el])=>{
-  $(el).innerHTML=Object.entries(skills(b)).map(([s,xs])=>
-   `<button onclick="startSkill('${b}','${s}')"><b>${s}</b> — ${xs.length} أسئلة على هذه المهارة</button>`).join('')});
+  const lv=skillLevels();
+  $(el).innerHTML=Object.entries(skills(b)).map(([s,xs])=>{const v=lv[s];
+   return `<button onclick="startSkill('${b}','${s}')"><b>${s}</b> — ${xs.length} أسئلة${v?`<br>مستواك: <b>${level(v.pct)} (${v.pct}٪)</b><br><span class="muted">${needText(v.pct)}</span>`:'<br><span class="muted">لم تُقيَّم بعد — ابدأ التدريب لمعرفة مستواك</span>'}</button>`}).join('')});
  $('models').innerHTML=[1,2,3].map(n=>`<button class="cta gold" onclick="startModel(${n})">نموذج كامل رقم ${n} — ١٢٠ سؤالًا · ٥ أقسام × ٢٥ دقيقة</button>`).join('');
  try{const last=JSON.parse(localStorage.getItem('qodrat-last-result'));if(last){const el=$('last');el.hidden=false;
   el.innerHTML=`<h2>آخر نتيجة</h2><p>${last.quant?'الكمي '+last.quant.pct+'٪ · ':''}${last.verbal?'اللفظي '+last.verbal.pct+'٪':''}${last.weak.length?' — ركّز على: '+last.weak.join('، '):''}</p>`}}catch(e){}}
@@ -2743,11 +2747,13 @@ function finish(){clearInterval(timer);$('quiz').hidden=true;const r=$('result')
  const weak=Object.entries(bySkill).filter(([,v])=>v.pct<55).map(([k])=>k);
  const totalOk=qs.filter((q,j)=>ans[j]===q.ans).length;
  send('qodrat-results',{examId:mode,title:mode,branch:mode,skill:weak.join('،'),score:totalOk,total:qs.length,secs:secs,minutes:Math.round(secs/60)});
+ try{const lv=skillLevels();Object.entries(bySkill).forEach(([s,v])=>lv[s]={pct:v.pct,date:new Date().toISOString()});
+  localStorage.setItem('qodrat-skill-levels',JSON.stringify(lv))}catch(e){}
  try{localStorage.setItem('qodrat-last-result',JSON.stringify({mode,quant:byBranch.quant||null,verbal:byBranch.verbal||null,weak}))}catch(e){}
  r.innerHTML=`<div class="card"><h2>نتيجة ${student.name}</h2>
  ${byBranch.quant?`<p>🔢 الكمي: <b>${byBranch.quant.ok}/${byBranch.quant.total} (${byBranch.quant.pct}٪)</b> — ${level(byBranch.quant.pct)}</p><div class="bar"><i style="width:${byBranch.quant.pct}%"></i></div>`:''}
  ${byBranch.verbal?`<p>📖 اللفظي: <b>${byBranch.verbal.ok}/${byBranch.verbal.total} (${byBranch.verbal.pct}٪)</b> — ${level(byBranch.verbal.pct)}</p><div class="bar"><i style="width:${byBranch.verbal.pct}%"></i></div>`:''}
- <h3>مستوى كل مهارة</h3>${Object.entries(bySkill).map(([s,v])=>`<p>${s}: <b>${v.ok}/${v.total} (${v.pct}٪)</b> — ${level(v.pct)}</p>`).join('')}
+ <h3>مستوى كل مهارة وما يحتاج تحسينًا</h3>${Object.entries(bySkill).map(([s,v])=>`<p><b>${s}</b>: ${v.ok}/${v.total} (${v.pct}٪) — ${level(v.pct)}<br><span class="muted">${needText(v.pct)} ${GUIDE[s]||''}</span></p>`).join('')}
  ${weak.length?`<p>مهارات تحتاج تركيزًا: <b>${weak.join('، ')}</b> — تجدها في قسمها بالصفحة الرئيسية.</p>`:''}
  <button class="cta" onclick="location.reload()">عودة للأقسام</button></div>
  <div class="card"><h2>مراجعة الحلول</h2>${qs.map((q,j)=>`<p>${ans[j]===q.ans?'✅':'❌'} <span class="muted">[${q.skill}]</span> <b>${q.q}</b><br>الإجابة الصحيحة: ${q.opts[q.ans]}<br><span class="muted">${q.sol||''}</span></p>`).join('')}</div>`}

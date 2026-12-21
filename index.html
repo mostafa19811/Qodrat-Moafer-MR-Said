@@ -1,13 +1,1179 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f3d2e"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;800&display=swap"><link rel="stylesheet" href="style.css"><title>الرئيسية</title></head><body>
-<div id="top"></div><main class="wrap hero center" id="home"></main><footer id="foot"></footer>
-<script src="site.js"></script><script>
-SITE.shell('home').then(function(){var c=SITE.cfg(),e=SITE.esc,T={telegram:'تيليجرام',whatsapp:'واتساب',email:'البريد',phone:'الهاتف'};
-var h='<div class="logo-wrap"><img src="'+e(c.logo||'logo.jpeg')+'" alt="" width="1000" height="587"><h2>'+e(c.name)+'</h2></div><h1>'+e(c.tagline)+'</h1>';
-(c.about||[]).forEach(function(p){h+='<p class="about">'+e(p)+'</p>'});
-if((c.info||[]).length)h+='<div class="info">'+c.info.map(function(i){return '<span><b>'+e(i.label)+':</b> '+e(i.value)+'</span>'}).join('')+'</div>';
-h+='<a class="cta" href="exams.html">تصفّح الاختبارات</a><h2>تواصل معنا</h2><div class="contacts">';
-(c.contacts||[]).forEach(function(x){var v=x.value||'',u=x.url||(x.type==='email'&&v?'mailto:'+v:x.type==='phone'&&v?'tel:'+v:'');if(!u&&!v)return;
- h+=(u?'<a class="cc '+e(x.type)+'" href="'+e(u)+'" target="_blank" rel="noopener">':'<div class="cc">')+e(x.label||T[x.type]||x.type)+'<small>'+e(v)+'</small>'+(u?'</a>':'</div>')});
-h+='</div>';if(c.qr)h+='<div class="qr"><img src="'+e(c.qr)+'" alt="باركود" width="378" height="415" loading="lazy"><small>امسح الباركود للانضمام</small></div>';
-document.getElementById('home').innerHTML=h});
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قدرات معافر — مستر سعد | تشخيصي وكمي ولفظي ونماذج كاملة</title>
+<meta name="description" content="سجّل بياناتك وابدأ اختبار تحديد المستوى في القدرات، ثم تدرّب على مهارات الكمي واللفظي مهارةً مهارة، وخذ نماذج كاملة محاكية لاختبار قياس.">
+<link rel="canonical" href="https://mostafa19811.github.io/Qodrat-Moafer-MR-Said/">
+<style>body{font-family:system-ui,sans-serif;background:#f4f7f5;color:#123;margin:0;padding:16px}.wrap{max-width:780px;margin:auto}
+.card{background:#fff;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.07)}h1{color:#0f3d2e}
+button{display:block;width:100%;padding:14px;margin:8px 0;border:2px solid #d7e3dc;border-radius:12px;background:#fff;font-size:1.05rem;cursor:pointer;text-align:right}
+button.sel{border-color:#0f3d2e;background:#e8f3ec}.cta{background:#0f3d2e;color:#fff;text-align:center;font-weight:800;border:none}
+.gold{background:#d4af37;color:#0f3d2e}.bar{height:12px;background:#e3eae6;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#0f3d2e}
+input,select{width:100%;padding:13px;margin:6px 0 12px;border:2px solid #d7e3dc;border-radius:12px;font-size:1.05rem;box-sizing:border-box}
+.err{color:#b00020;font-size:.9rem;min-height:1em}.muted{color:#567}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}</style></head>
+<body><main class="wrap"><h1>قدرات معافر — مستر سعد</h1>
+<div id="reg" class="card"><h2>بيانات الطالب</h2><p class="muted">اكتب بياناتك أولًا، وستصل إلى جدول المتابعة كما في اختبارات موهبة.</p>
+<label>الاسم الثلاثي</label><input id="nm" placeholder="الاسم الثلاثي"><div class="err" id="e-nm"></div>
+<label>رقم الجوال</label><input id="ph" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="05XXXXXXXX"><div class="err" id="e-ph"></div>
+<label>الصف الدراسي</label><select id="gr"><option value="">اختر الصف</option><option>الأول الثانوي</option><option>الثاني الثانوي</option><option>الثالث الثانوي</option></select><div class="err" id="e-gr"></div>
+<button class="cta" onclick="register()">حفظ البيانات والمتابعة</button></div>
+<div id="home" hidden><p id="hi" class="muted"></p><div class="grid">
+<div class="card"><h2>🧭 اختبار تحديد المستوى</h2><p>٢٠ سؤالًا بمهارات الكمي واللفظي، ونتيجة بمستوى كل قسم وكل مهارة.</p><button class="cta" onclick="start(DATA.diagnostic,'diagnostic',20)">ابدأ التشخيصي</button></div>
+<div class="card"><h2>📝 نماذج كاملة</h2><p>محاكاة كاملة كمي + لفظي بمؤقّت ونتيجة لكل قسم ومهارة.</p><button class="cta gold" onclick="start(DATA.model,'model',45)">ابدأ نموذجًا كاملًا</button></div></div>
+<div class="card"><h2>🔢 قسم الكمي — اختر المهارة</h2><div id="quantSkills"></div></div>
+<div class="card"><h2>📖 قسم اللفظي — اختر المهارة</h2><div id="verbalSkills"></div></div>
+<div class="card" id="last" hidden></div></div>
+<div id="quiz" hidden></div><div id="result" hidden></div></main>
+<script>
+const DATA={
+ "diagnostic": [
+  {
+   "branch": "quant",
+   "q": "إذا كان ٤س − ٣ = ١٧ فما قيمة س؟",
+   "skill": "الجبر",
+   "opts": [
+    "٤",
+    "٥",
+    "٦",
+    "٧"
+   ],
+   "ans": 1,
+   "sol": "٤س = ٢٠ إذن س = ٥"
+  },
+  {
+   "branch": "quant",
+   "q": "ما ٢٥٪ من ٢٤٠؟",
+   "skill": "النسب المئوية",
+   "opts": [
+    "٤٠",
+    "٥٠",
+    "٦٠",
+    "٧٠"
+   ],
+   "ans": 2,
+   "sol": "٢٤٠ × ٠٫٢٥ = ٦٠"
+  },
+  {
+   "branch": "quant",
+   "q": "إذا كان متوسط ٥ أعداد هو ١٢ ومجموع أربعة منها ٤٤، فما العدد الخامس؟",
+   "skill": "الإحصاء",
+   "opts": [
+    "١٤",
+    "١٥",
+    "١٦",
+    "١٧"
+   ],
+   "ans": 2,
+   "sol": "المجموع الكلي ٦٠، والخامس = ٦٠ − ٤٤ = ١٦"
+  },
+  {
+   "branch": "quant",
+   "q": "محيط دائرة نصف قطرها ٧ سم (ط ≈ ٢٢/٧) يساوي:",
+   "skill": "الهندسة",
+   "opts": [
+    "٢٢ سم",
+    "٤٤ سم",
+    "٧٧ سم",
+    "١٥٤ سم"
+   ],
+   "ans": 1,
+   "sol": "المحيط = ٢ × ٢٢/٧ × ٧ = ٤٤"
+  },
+  {
+   "branch": "quant",
+   "q": "إذا سارت سيارة ١٨٠ كم في ٣ ساعات، فمتوسط سرعتها:",
+   "skill": "السرعة",
+   "opts": [
+    "٥٠ كم/س",
+    "٥٥ كم/س",
+    "٦٠ كم/س",
+    "٦٥ كم/س"
+   ],
+   "ans": 2,
+   "sol": "١٨٠ ÷ ٣ = ٦٠"
+  },
+  {
+   "branch": "verbal",
+   "q": "التناظر: طبيب : مستشفى :: معلم : …",
+   "skill": "التناظر اللفظي",
+   "opts": [
+    "كتاب",
+    "مدرسة",
+    "طالب",
+    "قلم"
+   ],
+   "ans": 1,
+   "sol": "علاقة مكان العمل"
+  },
+  {
+   "branch": "verbal",
+   "q": "التناظر: مفتاح : باب :: كلمة سر : …",
+   "skill": "التناظر اللفظي",
+   "opts": [
+    "حساب",
+    "شاشة",
+    "لوحة مفاتيح",
+    "إنترنت"
+   ],
+   "ans": 0,
+   "sol": "وسيلة الفتح والدخول"
+  },
+  {
+   "branch": "verbal",
+   "q": "أكمل: العلمُ … يرفع صاحبه، والجهلُ … يضعه.",
+   "skill": "إكمال الجمل",
+   "opts": [
+    "نورٌ / ظلامٌ",
+    "ثقلٌ / خفةٌ",
+    "مالٌ / فقرٌ",
+    "صوتٌ / صمتٌ"
+   ],
+   "ans": 0,
+   "sol": "تقابل المعنى بين النور والظلام"
+  },
+  {
+   "branch": "verbal",
+   "q": "الخطأ السياقي: «اجتهد الطالب كثيرًا فحصل على درجة متدنية تليق بجهده» كلمة الخطأ:",
+   "skill": "الخطأ السياقي",
+   "opts": [
+    "اجتهد",
+    "كثيرًا",
+    "متدنية",
+    "جهده"
+   ],
+   "ans": 2,
+   "sol": "الصواب: درجة عالية"
+  },
+  {
+   "branch": "verbal",
+   "q": "معنى كلمة «يُتقن» الأقرب:",
+   "skill": "المفردات",
+   "opts": [
+    "يبدأ",
+    "يُحسن العمل بإحكام",
+    "ينسى",
+    "يؤجل"
+   ],
+   "ans": 1,
+   "sol": "الإتقان إحكام العمل"
+  },
+  {
+   "branch": "quant",
+   "q": "ما قيمة ٣² + ٤²؟",
+   "skill": "الأسس",
+   "opts": [
+    "١٢",
+    "١٨",
+    "٢٥",
+    "٤٩"
+   ],
+   "ans": 2,
+   "sol": "٩ + ١٦ = ٢٥"
+  },
+  {
+   "branch": "quant",
+   "q": "نسبة عدد الطلاب إلى الطالبات ٣ : ٢، فإذا كان عدد الطالبات ٢٠ فعدد الطلاب:",
+   "skill": "النسبة والتناسب",
+   "opts": [
+    "٢٥",
+    "٣٠",
+    "٣٥",
+    "٤٠"
+   ],
+   "ans": 1,
+   "sol": "كل جزء = ١٠، والطلاب ٣ أجزاء = ٣٠"
+  },
+  {
+   "branch": "quant",
+   "q": "إذا كان س > ٠ وكان س² = ٤٩ فما قيمة س + ٣؟",
+   "skill": "الجبر",
+   "opts": [
+    "٧",
+    "٩",
+    "١٠",
+    "١٣"
+   ],
+   "ans": 2,
+   "sol": "س = ٧، إذن س + ٣ = ١٠"
+  },
+  {
+   "branch": "quant",
+   "q": "اشترى تاجر سلعة بـ ٤٠٠ ريال وباعها بربح ١٥٪، فسعر البيع:",
+   "skill": "النسب المئوية",
+   "opts": [
+    "٤٤٠",
+    "٤٥٠",
+    "٤٦٠",
+    "٤٨٠"
+   ],
+   "ans": 2,
+   "sol": "٤٠٠ × ١٫١٥ = ٤٦٠"
+  },
+  {
+   "branch": "quant",
+   "q": "ما العدد التالي في النمط: ٢، ٦، ١٢، ٢٠، …؟",
+   "skill": "الأنماط",
+   "opts": [
+    "٢٨",
+    "٣٠",
+    "٣٢",
+    "٣٦"
+   ],
+   "ans": 1,
+   "sol": "الفروق ٤، ٦، ٨ ثم ١٠ فيكون التالي ٣٠"
+  },
+  {
+   "branch": "verbal",
+   "q": "أكمل: لا تؤجل عمل اليوم إلى الغد، فالوقت … لا يعود.",
+   "skill": "إكمال الجمل",
+   "opts": [
+    "سيفٌ",
+    "مالٌ",
+    "صديقٌ",
+    "طريقٌ"
+   ],
+   "ans": 0,
+   "sol": "مثل مشهور: الوقت كالسيف"
+  },
+  {
+   "branch": "verbal",
+   "q": "التناظر: شجرة : غابة :: نجمة : …",
+   "skill": "التناظر اللفظي",
+   "opts": [
+    "قمر",
+    "سماء",
+    "ليل",
+    "ضوء"
+   ],
+   "ans": 1,
+   "sol": "جزء من كلٍّ يحتويه"
+  },
+  {
+   "branch": "verbal",
+   "q": "الخطأ السياقي: «أغلق الباب جيدًا حتى يدخل الهواء البارد» كلمة الخطأ:",
+   "skill": "الخطأ السياقي",
+   "opts": [
+    "أغلق",
+    "جيدًا",
+    "يدخل",
+    "البارد"
+   ],
+   "ans": 2,
+   "sol": "الصواب: حتى لا يدخل / يمنع دخول"
+  },
+  {
+   "branch": "verbal",
+   "q": "«القراءة غذاء العقل» تعبير يدل على أن القراءة:",
+   "skill": "الاستيعاب",
+   "opts": [
+    "تُشبع الجسد",
+    "تنمّي الفكر والمعرفة",
+    "تُتعب العين",
+    "هواية فقط"
+   ],
+   "ans": 1,
+   "sol": "تشبيه القراءة بالغذاء للعقل"
+  },
+  {
+   "branch": "verbal",
+   "q": "ضد كلمة «شجاع»:",
+   "skill": "المفردات",
+   "opts": [
+    "كريم",
+    "جبان",
+    "سريع",
+    "هادئ"
+   ],
+   "ans": 1,
+   "sol": "الجبن ضد الشجاعة"
+  }
+ ],
+ "quant": [
+  {
+   "branch": "quant",
+   "q": "إذا كان ٤س − ٣ = ١٧ فما قيمة س؟",
+   "skill": "الجبر",
+   "opts": [
+    "٤",
+    "٥",
+    "٦",
+    "٧"
+   ],
+   "ans": 1,
+   "sol": "٤س = ٢٠ إذن س = ٥"
+  },
+  {
+   "branch": "quant",
+   "q": "ما ٢٥٪ من ٢٤٠؟",
+   "skill": "النسب المئوية",
+   "opts": [
+    "٤٠",
+    "٥٠",
+    "٦٠",
+    "٧٠"
+   ],
+   "ans": 2,
+   "sol": "٢٤٠ × ٠٫٢٥ = ٦٠"
+  },
+  {
+   "branch": "quant",
+   "q": "إذا كان متوسط ٥ أعداد هو ١٢ ومجموع أربعة منها ٤٤، فما العدد الخامس؟",
+   "skill": "الإحصاء",
+   "opts": [
+    "١٤",
+    "١٥",
+    "١٦",
+    "١٧"
+   ],
+   "ans": 2,
+   "sol": "المجموع الكلي ٦٠، والخامس = ٦٠ − ٤٤ = ١٦"
+  },
+  {
+   "branch": "quant",
+   "q": "محيط دائرة نصف قطرها ٧ سم (ط ≈ ٢٢/٧) يساوي:",
+   "skill": "الهندسة",
+   "opts": [
+    "٢٢ سم",
+    "٤٤ سم",
+    "٧٧ سم",
+    "١٥٤ سم"
+   ],
+   "ans": 1,
+   "sol": "المحيط = ٢ × ٢٢/٧ × ٧ = ٤٤"
+  },
+  {
+   "branch": "quant",
+   "q": "إذا سارت سيارة ١٨٠ كم في ٣ ساعات، فمتوسط سرعتها:",
+   "skill": "السرعة",
+   "opts": [
+    "٥٠ كم/س",
+    "٥٥ كم/س",
+    "٦٠ كم/س",
+    "٦٥ كم/س"
+   ],
+   "ans": 2,
+   "sol": "١٨٠ ÷ ٣ = ٦٠"
+  },
+  {
+   "branch": "quant",
+   "q": "ما قيمة ٣² + ٤²؟",
+   "skill": "الأسس",
+   "opts": [
+    "١٢",
+    "١٨",
+    "٢٥",
+    "٤٩"
+   ],
+   "ans": 2,
+   "sol": "٩ + ١٦ = ٢٥"
+  },
+  {
+   "branch": "quant",
+   "q": "نسبة عدد الطلاب إلى الطالبات ٣ : ٢، فإذا كان عدد الطالبات ٢٠ فعدد الطلاب:",
+   "skill": "النسبة والتناسب",
+   "opts": [
+    "٢٥",
+    "٣٠",
+    "٣٥",
+    "٤٠"
+   ],
+   "ans": 1,
+   "sol": "كل جزء = ١٠، والطلاب ٣ أجزاء = ٣٠"
+  },
+  {
+   "branch": "quant",
+   "q": "إذا كان س > ٠ وكان س² = ٤٩ فما قيمة س + ٣؟",
+   "skill": "الجبر",
+   "opts": [
+    "٧",
+    "٩",
+    "١٠",
+    "١٣"
+   ],
+   "ans": 2,
+   "sol": "س = ٧، إذن س + ٣ = ١٠"
+  },
+  {
+   "branch": "quant",
+   "q": "اشترى تاجر سلعة بـ ٤٠٠ ريال وباعها بربح ١٥٪، فسعر البيع:",
+   "skill": "النسب المئوية",
+   "opts": [
+    "٤٤٠",
+    "٤٥٠",
+    "٤٦٠",
+    "٤٨٠"
+   ],
+   "ans": 2,
+   "sol": "٤٠٠ × ١٫١٥ = ٤٦٠"
+  },
+  {
+   "branch": "quant",
+   "q": "ما العدد التالي في النمط: ٢، ٦، ١٢، ٢٠، …؟",
+   "skill": "الأنماط",
+   "opts": [
+    "٢٨",
+    "٣٠",
+    "٣٢",
+    "٣٦"
+   ],
+   "ans": 1,
+   "sol": "الفروق ٤، ٦، ٨ ثم ١٠ فيكون التالي ٣٠"
+  },
+  {
+   "branch": "quant",
+   "q": "إذا كان ٥(س − ٢) = ٣٠ فما قيمة س؟",
+   "skill": "الجبر",
+   "opts": [
+    "٦",
+    "٧",
+    "٨",
+    "٩"
+   ],
+   "ans": 2,
+   "sol": "س − ٢ = ٦ إذن س = ٨"
+  },
+  {
+   "branch": "quant",
+   "q": "مساحة مثلث قاعدته ١٠ وارتفاعه ٦ تساوي:",
+   "skill": "الهندسة",
+   "opts": [
+    "٣٠",
+    "٤٠",
+    "٥٠",
+    "٦٠"
+   ],
+   "ans": 0,
+   "sol": "نصف × ١٠ × ٦ = ٣٠"
+  },
+  {
+   "branch": "quant",
+   "q": "خصم ٢٠٪ على سعر ٥٠٠ ريال يجعل السعر:",
+   "skill": "النسب المئوية",
+   "opts": [
+    "٤٢٠",
+    "٤٠٠",
+    "٣٨٠",
+    "٤٥٠"
+   ],
+   "ans": 1,
+   "sol": "٥٠٠ × ٠٫٨ = ٤٠٠"
+  },
+  {
+   "branch": "quant",
+   "q": "وسيط الأعداد: ٣، ٧، ٥، ٩، ١ هو:",
+   "skill": "الإحصاء",
+   "opts": [
+    "٥",
+    "٧",
+    "٣",
+    "٩"
+   ],
+   "ans": 0,
+   "sol": "مرتبة: ١،٣،٥،٧،٩ والوسيط ٥"
+  },
+  {
+   "branch": "quant",
+   "q": "قطار سرعته ٩٠ كم/س، كم يقطع في ساعتين ونصف؟",
+   "skill": "السرعة",
+   "opts": [
+    "٢٠٠ كم",
+    "٢١٥ كم",
+    "٢٢٥ كم",
+    "٢٥٠ كم"
+   ],
+   "ans": 2,
+   "sol": "٩٠ × ٢٫٥ = ٢٢٥"
+  },
+  {
+   "branch": "quant",
+   "q": "العدد التالي: ١، ٤، ٩، ١٦، …",
+   "skill": "الأنماط",
+   "opts": [
+    "٢٠",
+    "٢٥",
+    "٣٢",
+    "٣٦"
+   ],
+   "ans": 1,
+   "sol": "مربعات الأعداد: ٥² = ٢٥"
+  }
+ ],
+ "verbal": [
+  {
+   "branch": "verbal",
+   "q": "التناظر: طبيب : مستشفى :: معلم : …",
+   "skill": "التناظر اللفظي",
+   "opts": [
+    "كتاب",
+    "مدرسة",
+    "طالب",
+    "قلم"
+   ],
+   "ans": 1,
+   "sol": "علاقة مكان العمل"
+  },
+  {
+   "branch": "verbal",
+   "q": "التناظر: مفتاح : باب :: كلمة سر : …",
+   "skill": "التناظر اللفظي",
+   "opts": [
+    "حساب",
+    "شاشة",
+    "لوحة مفاتيح",
+    "إنترنت"
+   ],
+   "ans": 0,
+   "sol": "وسيلة الفتح والدخول"
+  },
+  {
+   "branch": "verbal",
+   "q": "أكمل: العلمُ … يرفع صاحبه، والجهلُ … يضعه.",
+   "skill": "إكمال الجمل",
+   "opts": [
+    "نورٌ / ظلامٌ",
+    "ثقلٌ / خفةٌ",
+    "مالٌ / فقرٌ",
+    "صوتٌ / صمتٌ"
+   ],
+   "ans": 0,
+   "sol": "تقابل المعنى بين النور والظلام"
+  },
+  {
+   "branch": "verbal",
+   "q": "الخطأ السياقي: «اجتهد الطالب كثيرًا فحصل على درجة متدنية تليق بجهده» كلمة الخطأ:",
+   "skill": "الخطأ السياقي",
+   "opts": [
+    "اجتهد",
+    "كثيرًا",
+    "متدنية",
+    "جهده"
+   ],
+   "ans": 2,
+   "sol": "الصواب: درجة عالية"
+  },
+  {
+   "branch": "verbal",
+   "q": "معنى كلمة «يُتقن» الأقرب:",
+   "skill": "المفردات",
+   "opts": [
+    "يبدأ",
+    "يُحسن العمل بإحكام",
+    "ينسى",
+    "يؤجل"
+   ],
+   "ans": 1,
+   "sol": "الإتقان إحكام العمل"
+  },
+  {
+   "branch": "verbal",
+   "q": "أكمل: لا تؤجل عمل اليوم إلى الغد، فالوقت … لا يعود.",
+   "skill": "إكمال الجمل",
+   "opts": [
+    "سيفٌ",
+    "مالٌ",
+    "صديقٌ",
+    "طريقٌ"
+   ],
+   "ans": 0,
+   "sol": "مثل مشهور: الوقت كالسيف"
+  },
+  {
+   "branch": "verbal",
+   "q": "التناظر: شجرة : غابة :: نجمة : …",
+   "skill": "التناظر اللفظي",
+   "opts": [
+    "قمر",
+    "سماء",
+    "ليل",
+    "ضوء"
+   ],
+   "ans": 1,
+   "sol": "جزء من كلٍّ يحتويه"
+  },
+  {
+   "branch": "verbal",
+   "q": "الخطأ السياقي: «أغلق الباب جيدًا حتى يدخل الهواء البارد» كلمة الخطأ:",
+   "skill": "الخطأ السياقي",
+   "opts": [
+    "أغلق",
+    "جيدًا",
+    "يدخل",
+    "البارد"
+   ],
+   "ans": 2,
+   "sol": "الصواب: حتى لا يدخل / يمنع دخول"
+  },
+  {
+   "branch": "verbal",
+   "q": "«القراءة غذاء العقل» تعبير يدل على أن القراءة:",
+   "skill": "الاستيعاب",
+   "opts": [
+    "تُشبع الجسد",
+    "تنمّي الفكر والمعرفة",
+    "تُتعب العين",
+    "هواية فقط"
+   ],
+   "ans": 1,
+   "sol": "تشبيه القراءة بالغذاء للعقل"
+  },
+  {
+   "branch": "verbal",
+   "q": "ضد كلمة «شجاع»:",
+   "skill": "المفردات",
+   "opts": [
+    "كريم",
+    "جبان",
+    "سريع",
+    "هادئ"
+   ],
+   "ans": 1,
+   "sol": "الجبن ضد الشجاعة"
+  },
+  {
+   "branch": "verbal",
+   "q": "التناظر: عين : بصر :: أذن : …",
+   "skill": "التناظر اللفظي",
+   "opts": [
+    "سمع",
+    "صوت",
+    "رأس",
+    "كلام"
+   ],
+   "ans": 0,
+   "sol": "وظيفة العضو"
+  },
+  {
+   "branch": "verbal",
+   "q": "أكمل: من جدّ … ومن زرع …",
+   "skill": "إكمال الجمل",
+   "opts": [
+    "وجد / حصد",
+    "نام / تعب",
+    "لعب / خسر",
+    "سكت / ندم"
+   ],
+   "ans": 0,
+   "sol": "مثل مشهور"
+  },
+  {
+   "branch": "verbal",
+   "q": "الخطأ السياقي: «شربت الماء لأني كنت شبعانًا جدًا» كلمة الخطأ:",
+   "skill": "الخطأ السياقي",
+   "opts": [
+    "شربت",
+    "الماء",
+    "شبعانًا",
+    "جدًا"
+   ],
+   "ans": 2,
+   "sol": "الصواب: عطشانًا"
+  },
+  {
+   "branch": "verbal",
+   "q": "معنى «يستوعب» الأقرب:",
+   "skill": "المفردات",
+   "opts": [
+    "ينسى",
+    "يفهم ويُدرك",
+    "يرفض",
+    "يؤجل"
+   ],
+   "ans": 1,
+   "sol": "الاستيعاب الفهم والإدراك"
+  },
+  {
+   "branch": "verbal",
+   "q": "«الوقت أثمن من المال لأنه لا يُعوَّض» الفكرة الرئيسة:",
+   "skill": "الاستيعاب",
+   "opts": [
+    "المال مهم",
+    "الوقت لا يعود فيجب استثماره",
+    "العمل متعب",
+    "الادخار واجب"
+   ],
+   "ans": 1,
+   "sol": "الفكرة عن قيمة الوقت"
+  },
+  {
+   "branch": "verbal",
+   "q": "التناظر: كتاب : قراءة :: قلم : …",
+   "skill": "التناظر اللفظي",
+   "opts": [
+    "ورق",
+    "كتابة",
+    "حبر",
+    "مكتبة"
+   ],
+   "ans": 1,
+   "sol": "أداة ووظيفتها"
+  }
+ ],
+ "model": [
+  {
+   "branch": "quant",
+   "q": "إذا كان ٤س − ٣ = ١٧ فما قيمة س؟",
+   "skill": "الجبر",
+   "opts": [
+    "٤",
+    "٥",
+    "٦",
+    "٧"
+   ],
+   "ans": 1,
+   "sol": "٤س = ٢٠ إذن س = ٥"
+  },
+  {
+   "branch": "quant",
+   "q": "ما ٢٥٪ من ٢٤٠؟",
+   "skill": "النسب المئوية",
+   "opts": [
+    "٤٠",
+    "٥٠",
+    "٦٠",
+    "٧٠"
+   ],
+   "ans": 2,
+   "sol": "٢٤٠ × ٠٫٢٥ = ٦٠"
+  },
+  {
+   "branch": "quant",
+   "q": "إذا كان متوسط ٥ أعداد هو ١٢ ومجموع أربعة منها ٤٤، فما العدد الخامس؟",
+   "skill": "الإحصاء",
+   "opts": [
+    "١٤",
+    "١٥",
+    "١٦",
+    "١٧"
+   ],
+   "ans": 2,
+   "sol": "المجموع الكلي ٦٠، والخامس = ٦٠ − ٤٤ = ١٦"
+  },
+  {
+   "branch": "quant",
+   "q": "محيط دائرة نصف قطرها ٧ سم (ط ≈ ٢٢/٧) يساوي:",
+   "skill": "الهندسة",
+   "opts": [
+    "٢٢ سم",
+    "٤٤ سم",
+    "٧٧ سم",
+    "١٥٤ سم"
+   ],
+   "ans": 1,
+   "sol": "المحيط = ٢ × ٢٢/٧ × ٧ = ٤٤"
+  },
+  {
+   "branch": "quant",
+   "q": "إذا سارت سيارة ١٨٠ كم في ٣ ساعات، فمتوسط سرعتها:",
+   "skill": "السرعة",
+   "opts": [
+    "٥٠ كم/س",
+    "٥٥ كم/س",
+    "٦٠ كم/س",
+    "٦٥ كم/س"
+   ],
+   "ans": 2,
+   "sol": "١٨٠ ÷ ٣ = ٦٠"
+  },
+  {
+   "branch": "verbal",
+   "q": "التناظر: طبيب : مستشفى :: معلم : …",
+   "skill": "التناظر اللفظي",
+   "opts": [
+    "كتاب",
+    "مدرسة",
+    "طالب",
+    "قلم"
+   ],
+   "ans": 1,
+   "sol": "علاقة مكان العمل"
+  },
+  {
+   "branch": "verbal",
+   "q": "التناظر: مفتاح : باب :: كلمة سر : …",
+   "skill": "التناظر اللفظي",
+   "opts": [
+    "حساب",
+    "شاشة",
+    "لوحة مفاتيح",
+    "إنترنت"
+   ],
+   "ans": 0,
+   "sol": "وسيلة الفتح والدخول"
+  },
+  {
+   "branch": "verbal",
+   "q": "أكمل: العلمُ … يرفع صاحبه، والجهلُ … يضعه.",
+   "skill": "إكمال الجمل",
+   "opts": [
+    "نورٌ / ظلامٌ",
+    "ثقلٌ / خفةٌ",
+    "مالٌ / فقرٌ",
+    "صوتٌ / صمتٌ"
+   ],
+   "ans": 0,
+   "sol": "تقابل المعنى بين النور والظلام"
+  },
+  {
+   "branch": "verbal",
+   "q": "الخطأ السياقي: «اجتهد الطالب كثيرًا فحصل على درجة متدنية تليق بجهده» كلمة الخطأ:",
+   "skill": "الخطأ السياقي",
+   "opts": [
+    "اجتهد",
+    "كثيرًا",
+    "متدنية",
+    "جهده"
+   ],
+   "ans": 2,
+   "sol": "الصواب: درجة عالية"
+  },
+  {
+   "branch": "verbal",
+   "q": "معنى كلمة «يُتقن» الأقرب:",
+   "skill": "المفردات",
+   "opts": [
+    "يبدأ",
+    "يُحسن العمل بإحكام",
+    "ينسى",
+    "يؤجل"
+   ],
+   "ans": 1,
+   "sol": "الإتقان إحكام العمل"
+  },
+  {
+   "branch": "quant",
+   "q": "ما قيمة ٣² + ٤²؟",
+   "skill": "الأسس",
+   "opts": [
+    "١٢",
+    "١٨",
+    "٢٥",
+    "٤٩"
+   ],
+   "ans": 2,
+   "sol": "٩ + ١٦ = ٢٥"
+  },
+  {
+   "branch": "quant",
+   "q": "نسبة عدد الطلاب إلى الطالبات ٣ : ٢، فإذا كان عدد الطالبات ٢٠ فعدد الطلاب:",
+   "skill": "النسبة والتناسب",
+   "opts": [
+    "٢٥",
+    "٣٠",
+    "٣٥",
+    "٤٠"
+   ],
+   "ans": 1,
+   "sol": "كل جزء = ١٠، والطلاب ٣ أجزاء = ٣٠"
+  },
+  {
+   "branch": "quant",
+   "q": "إذا كان س > ٠ وكان س² = ٤٩ فما قيمة س + ٣؟",
+   "skill": "الجبر",
+   "opts": [
+    "٧",
+    "٩",
+    "١٠",
+    "١٣"
+   ],
+   "ans": 2,
+   "sol": "س = ٧، إذن س + ٣ = ١٠"
+  },
+  {
+   "branch": "quant",
+   "q": "اشترى تاجر سلعة بـ ٤٠٠ ريال وباعها بربح ١٥٪، فسعر البيع:",
+   "skill": "النسب المئوية",
+   "opts": [
+    "٤٤٠",
+    "٤٥٠",
+    "٤٦٠",
+    "٤٨٠"
+   ],
+   "ans": 2,
+   "sol": "٤٠٠ × ١٫١٥ = ٤٦٠"
+  },
+  {
+   "branch": "quant",
+   "q": "ما العدد التالي في النمط: ٢، ٦، ١٢، ٢٠، …؟",
+   "skill": "الأنماط",
+   "opts": [
+    "٢٨",
+    "٣٠",
+    "٣٢",
+    "٣٦"
+   ],
+   "ans": 1,
+   "sol": "الفروق ٤، ٦، ٨ ثم ١٠ فيكون التالي ٣٠"
+  },
+  {
+   "branch": "verbal",
+   "q": "أكمل: لا تؤجل عمل اليوم إلى الغد، فالوقت … لا يعود.",
+   "skill": "إكمال الجمل",
+   "opts": [
+    "سيفٌ",
+    "مالٌ",
+    "صديقٌ",
+    "طريقٌ"
+   ],
+   "ans": 0,
+   "sol": "مثل مشهور: الوقت كالسيف"
+  },
+  {
+   "branch": "verbal",
+   "q": "التناظر: شجرة : غابة :: نجمة : …",
+   "skill": "التناظر اللفظي",
+   "opts": [
+    "قمر",
+    "سماء",
+    "ليل",
+    "ضوء"
+   ],
+   "ans": 1,
+   "sol": "جزء من كلٍّ يحتويه"
+  },
+  {
+   "branch": "verbal",
+   "q": "الخطأ السياقي: «أغلق الباب جيدًا حتى يدخل الهواء البارد» كلمة الخطأ:",
+   "skill": "الخطأ السياقي",
+   "opts": [
+    "أغلق",
+    "جيدًا",
+    "يدخل",
+    "البارد"
+   ],
+   "ans": 2,
+   "sol": "الصواب: حتى لا يدخل / يمنع دخول"
+  },
+  {
+   "branch": "verbal",
+   "q": "«القراءة غذاء العقل» تعبير يدل على أن القراءة:",
+   "skill": "الاستيعاب",
+   "opts": [
+    "تُشبع الجسد",
+    "تنمّي الفكر والمعرفة",
+    "تُتعب العين",
+    "هواية فقط"
+   ],
+   "ans": 1,
+   "sol": "تشبيه القراءة بالغذاء للعقل"
+  },
+  {
+   "branch": "verbal",
+   "q": "ضد كلمة «شجاع»:",
+   "skill": "المفردات",
+   "opts": [
+    "كريم",
+    "جبان",
+    "سريع",
+    "هادئ"
+   ],
+   "ans": 1,
+   "sol": "الجبن ضد الشجاعة"
+  },
+  {
+   "branch": "quant",
+   "q": "إذا كان ٥(س − ٢) = ٣٠ فما قيمة س؟",
+   "skill": "الجبر",
+   "opts": [
+    "٦",
+    "٧",
+    "٨",
+    "٩"
+   ],
+   "ans": 2,
+   "sol": "س − ٢ = ٦ إذن س = ٨"
+  },
+  {
+   "branch": "quant",
+   "q": "مساحة مثلث قاعدته ١٠ وارتفاعه ٦ تساوي:",
+   "skill": "الهندسة",
+   "opts": [
+    "٣٠",
+    "٤٠",
+    "٥٠",
+    "٦٠"
+   ],
+   "ans": 0,
+   "sol": "نصف × ١٠ × ٦ = ٣٠"
+  },
+  {
+   "branch": "quant",
+   "q": "خصم ٢٠٪ على سعر ٥٠٠ ريال يجعل السعر:",
+   "skill": "النسب المئوية",
+   "opts": [
+    "٤٢٠",
+    "٤٠٠",
+    "٣٨٠",
+    "٤٥٠"
+   ],
+   "ans": 1,
+   "sol": "٥٠٠ × ٠٫٨ = ٤٠٠"
+  },
+  {
+   "branch": "quant",
+   "q": "وسيط الأعداد: ٣، ٧، ٥، ٩، ١ هو:",
+   "skill": "الإحصاء",
+   "opts": [
+    "٥",
+    "٧",
+    "٣",
+    "٩"
+   ],
+   "ans": 0,
+   "sol": "مرتبة: ١،٣،٥،٧،٩ والوسيط ٥"
+  },
+  {
+   "branch": "quant",
+   "q": "قطار سرعته ٩٠ كم/س، كم يقطع في ساعتين ونصف؟",
+   "skill": "السرعة",
+   "opts": [
+    "٢٠٠ كم",
+    "٢١٥ كم",
+    "٢٢٥ كم",
+    "٢٥٠ كم"
+   ],
+   "ans": 2,
+   "sol": "٩٠ × ٢٫٥ = ٢٢٥"
+  },
+  {
+   "branch": "quant",
+   "q": "العدد التالي: ١، ٤، ٩، ١٦، …",
+   "skill": "الأنماط",
+   "opts": [
+    "٢٠",
+    "٢٥",
+    "٣٢",
+    "٣٦"
+   ],
+   "ans": 1,
+   "sol": "مربعات الأعداد: ٥² = ٢٥"
+  },
+  {
+   "branch": "verbal",
+   "q": "التناظر: عين : بصر :: أذن : …",
+   "skill": "التناظر اللفظي",
+   "opts": [
+    "سمع",
+    "صوت",
+    "رأس",
+    "كلام"
+   ],
+   "ans": 0,
+   "sol": "وظيفة العضو"
+  },
+  {
+   "branch": "verbal",
+   "q": "أكمل: من جدّ … ومن زرع …",
+   "skill": "إكمال الجمل",
+   "opts": [
+    "وجد / حصد",
+    "نام / تعب",
+    "لعب / خسر",
+    "سكت / ندم"
+   ],
+   "ans": 0,
+   "sol": "مثل مشهور"
+  },
+  {
+   "branch": "verbal",
+   "q": "الخطأ السياقي: «شربت الماء لأني كنت شبعانًا جدًا» كلمة الخطأ:",
+   "skill": "الخطأ السياقي",
+   "opts": [
+    "شربت",
+    "الماء",
+    "شبعانًا",
+    "جدًا"
+   ],
+   "ans": 2,
+   "sol": "الصواب: عطشانًا"
+  },
+  {
+   "branch": "verbal",
+   "q": "معنى «يستوعب» الأقرب:",
+   "skill": "المفردات",
+   "opts": [
+    "ينسى",
+    "يفهم ويُدرك",
+    "يرفض",
+    "يؤجل"
+   ],
+   "ans": 1,
+   "sol": "الاستيعاب الفهم والإدراك"
+  },
+  {
+   "branch": "verbal",
+   "q": "«الوقت أثمن من المال لأنه لا يُعوَّض» الفكرة الرئيسة:",
+   "skill": "الاستيعاب",
+   "opts": [
+    "المال مهم",
+    "الوقت لا يعود فيجب استثماره",
+    "العمل متعب",
+    "الادخار واجب"
+   ],
+   "ans": 1,
+   "sol": "الفكرة عن قيمة الوقت"
+  },
+  {
+   "branch": "verbal",
+   "q": "التناظر: كتاب : قراءة :: قلم : …",
+   "skill": "التناظر اللفظي",
+   "opts": [
+    "ورق",
+    "كتابة",
+    "حبر",
+    "مكتبة"
+   ],
+   "ans": 1,
+   "sol": "أداة ووظيفتها"
+  }
+ ]
+};
+/* ضع رابط Google Apps Script (/exec) هنا لتصل البيانات والنتائج إلى Google Sheet */
+const SHEET_URL="";
+let student=null,qs=[],i=0,ans=[],timer=null,left=0,mode='',started=0;
+const $=id=>document.getElementById(id);
+function send(type,obj){if(!SHEET_URL)return Promise.resolve();
+ const body=new URLSearchParams(Object.assign({'form-name':type},student||{},obj||{}));
+ return fetch(SHEET_URL,{method:'POST',mode:'no-cors',body}).catch(()=>{})}
+function register(){let nm=$('nm').value.trim(),ph=$('ph').value.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[\s\-+]/g,''),gr=$('gr').value,ok=true;
+ if(/^9665\d{8}$/.test(ph))ph='0'+ph.slice(3);if(/^5\d{8}$/.test(ph))ph='0'+ph;
+ $('e-nm').textContent=nm.length<3?(ok=false,'اكتب الاسم الثلاثي'):'';
+ $('e-ph').textContent=!/^05\d{8}$/.test(ph)?(ok=false,'اكتب رقم جوال سعودي صحيح مثل 0501234567'):'';
+ $('e-gr').textContent=!gr?(ok=false,'اختر الصف الدراسي'):'';
+ if(!ok)return;student={name:nm,phone:ph,grade:gr,gradeLabel:gr};
+ try{localStorage.setItem('qodrat-student',JSON.stringify(student))}catch(e){}
+ send('register',{});showHome()}
+function skills(branch){const m={};DATA[branch].forEach(q=>{(m[q.skill]=m[q.skill]||[]).push(q)});return m}
+function showHome(){$('reg').hidden=true;$('home').hidden=false;
+ $('hi').textContent='أهلًا '+student.name+' — '+student.grade;
+ [['quant','quantSkills'],['verbal','verbalSkills']].forEach(([b,el])=>{
+  $(el).innerHTML=Object.entries(skills(b)).map(([s,xs])=>
+   `<button onclick="startSkill('${b}','${s}')"><b>${s}</b> — ${xs.length} أسئلة على هذه المهارة</button>`).join('')});
+ try{const last=JSON.parse(localStorage.getItem('qodrat-last-result'));if(last){const el=$('last');el.hidden=false;
+  el.innerHTML=`<h2>آخر نتيجة</h2><p>${last.quant?'الكمي '+last.quant.pct+'٪ · ':''}${last.verbal?'اللفظي '+last.verbal.pct+'٪':''}${last.weak.length?' — ركّز على: '+last.weak.join('، '):''}</p>`}}catch(e){}}
+function startSkill(b,s){start(skills(b)[s],'skill:'+b+':'+s,Math.max(5,skills(b)[s].length*2))}
+function level(p){return p>=80?'متقدم':p>=55?'متوسط':'يحتاج تأسيسًا'}
+function start(list,m,mins){mode=m;qs=list.slice();i=0;ans=new Array(qs.length).fill(-1);left=mins*60;started=Date.now();
+ $('home').hidden=true;$('result').hidden=true;$('quiz').hidden=false;
+ clearInterval(timer);timer=setInterval(()=>{left--;if(left<=0)finish();else draw()},1000);draw()}
+function draw(){const q=qs[i];if(!q)return;
+ $('quiz').innerHTML=`<div class="card"><p class="muted">السؤال ${i+1} من ${qs.length} · ${q.branch==='quant'?'كمي':'لفظي'} · مهارة: <b>${q.skill}</b> · ⏱ ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</p>
+ <div class="bar"><i style="width:${(i+1)/qs.length*100}%"></i></div><h2>${q.q}</h2>
+ ${q.opts.map((o,j)=>`<button class="${ans[i]===j?'sel':''}" onclick="ans[${i}]=${j};draw()">${o}</button>`).join('')}
+ <button class="cta" onclick="next()">${i===qs.length-1?'إنهاء وعرض النتيجة':'التالي'}</button>
+ ${i>0?'<button onclick="i--;draw()">السابق</button>':''}</div>`}
+function next(){if(i<qs.length-1){i++;draw()}else finish()}
+function agg(key){const m={};qs.forEach((q,j)=>{const k=q[key];m[k]=m[k]||{ok:0,total:0};m[k].total++;if(ans[j]===q.ans)m[k].ok++});
+ Object.values(m).forEach(v=>v.pct=Math.round(v.ok/v.total*100));return m}
+function finish(){clearInterval(timer);$('quiz').hidden=true;const r=$('result');r.hidden=false;
+ const byBranch=agg('branch'),bySkill=agg('skill'),secs=Math.round((Date.now()-started)/1000);
+ const weak=Object.entries(bySkill).filter(([,v])=>v.pct<55).map(([k])=>k);
+ const totalOk=qs.filter((q,j)=>ans[j]===q.ans).length;
+ send('results',{examId:mode,title:mode,branch:mode,skill:weak.join('،'),score:totalOk,total:qs.length,secs:secs,minutes:Math.round(secs/60)});
+ try{localStorage.setItem('qodrat-last-result',JSON.stringify({mode,quant:byBranch.quant||null,verbal:byBranch.verbal||null,weak}))}catch(e){}
+ r.innerHTML=`<div class="card"><h2>نتيجة ${student.name}</h2>
+ ${byBranch.quant?`<p>🔢 الكمي: <b>${byBranch.quant.ok}/${byBranch.quant.total} (${byBranch.quant.pct}٪)</b> — ${level(byBranch.quant.pct)}</p><div class="bar"><i style="width:${byBranch.quant.pct}%"></i></div>`:''}
+ ${byBranch.verbal?`<p>📖 اللفظي: <b>${byBranch.verbal.ok}/${byBranch.verbal.total} (${byBranch.verbal.pct}٪)</b> — ${level(byBranch.verbal.pct)}</p><div class="bar"><i style="width:${byBranch.verbal.pct}%"></i></div>`:''}
+ <h3>مستوى كل مهارة</h3>${Object.entries(bySkill).map(([s,v])=>`<p>${s}: <b>${v.ok}/${v.total} (${v.pct}٪)</b> — ${level(v.pct)}</p>`).join('')}
+ ${weak.length?`<p>مهارات تحتاج تركيزًا: <b>${weak.join('، ')}</b> — تجدها في قسمها بالصفحة الرئيسية.</p>`:''}
+ <button class="cta" onclick="location.reload()">عودة للأقسام</button></div>
+ <div class="card"><h2>مراجعة الحلول</h2>${qs.map((q,j)=>`<p>${ans[j]===q.ans?'✅':'❌'} <span class="muted">[${q.skill}]</span> <b>${q.q}</b><br>الإجابة الصحيحة: ${q.opts[q.ans]}<br><span class="muted">${q.sol||''}</span></p>`).join('')}</div>`}
+try{const s=JSON.parse(localStorage.getItem('qodrat-student'));if(s){student=s;$('nm').value=s.name;$('ph').value=s.phone;$('gr').value=s.grade}}catch(e){}
 </script></body></html>

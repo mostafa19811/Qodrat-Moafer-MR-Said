@@ -17,7 +17,7 @@ input,select{width:100%;padding:13px;margin:6px 0 12px;border:2px solid #d7e3dc;
 <button class="cta" onclick="register()">حفظ البيانات والمتابعة</button></div>
 <div id="home" hidden><p id="hi" class="muted"></p><div class="grid">
 <div class="card"><h2>🧭 اختبار تحديد المستوى</h2><p>٢٠ سؤالًا بمهارات الكمي واللفظي، ونتيجة بمستوى كل قسم وكل مهارة.</p><button class="cta" onclick="start(DATA.diagnostic,'diagnostic',20)">ابدأ التشخيصي</button></div>
-<div class="card"><h2>📝 نماذج كاملة</h2><p>محاكاة كاملة كمي + لفظي بمؤقّت ونتيجة لكل قسم ومهارة.</p><button class="cta gold" onclick="start(DATA.model,'model',45)">ابدأ نموذجًا كاملًا</button></div></div>
+<div class="card"><h2>📝 نماذج اختبارات كاملة</h2><p>نماذج متعددة محاكية كمي + لفظي بمؤقّت ونتيجة لكل قسم ومهارة.</p><div id="models"></div></div></div>
 <div class="card"><h2>🔢 قسم الكمي — اختر المهارة</h2><div id="quantSkills"></div></div>
 <div class="card"><h2>📖 قسم اللفظي — اختر المهارة</h2><div id="verbalSkills"></div></div>
 <div class="card" id="last" hidden></div></div>
@@ -1126,7 +1126,7 @@ const DATA={
  ]
 };
 /* ضع رابط Google Apps Script (/exec) هنا لتصل البيانات والنتائج إلى Google Sheet */
-const SHEET_URL="";
+const SHEET_URL='https://script.google.com/macros/s/AKfycbzHiDRRla0YpQ_9OylkWUlV5QlwmQRz6iyugN-_nPaXpP0MUzEoYRJWhoX60lsNvF4/exec';
 let student=null,qs=[],i=0,ans=[],timer=null,left=0,mode='',started=0;
 const $=id=>document.getElementById(id);
 function send(type,obj){if(!SHEET_URL)return Promise.resolve();
@@ -1139,15 +1139,20 @@ function register(){let nm=$('nm').value.trim(),ph=$('ph').value.replace(/[٠-٩
  $('e-gr').textContent=!gr?(ok=false,'اختر الصف الدراسي'):'';
  if(!ok)return;student={name:nm,phone:ph,grade:gr,gradeLabel:gr};
  try{localStorage.setItem('qodrat-student',JSON.stringify(student))}catch(e){}
- send('register',{});showHome()}
+ send('qodrat-register',{});showHome()}
 function skills(branch){const m={};DATA[branch].forEach(q=>{(m[q.skill]=m[q.skill]||[]).push(q)});return m}
 function showHome(){$('reg').hidden=true;$('home').hidden=false;
  $('hi').textContent='أهلًا '+student.name+' — '+student.grade;
  [['quant','quantSkills'],['verbal','verbalSkills']].forEach(([b,el])=>{
   $(el).innerHTML=Object.entries(skills(b)).map(([s,xs])=>
    `<button onclick="startSkill('${b}','${s}')"><b>${s}</b> — ${xs.length} أسئلة على هذه المهارة</button>`).join('')});
+ $('models').innerHTML=[1,2,3].map(n=>`<button class="cta gold" onclick="startModel(${n})">نموذج كامل رقم ${n} — ٣٠ سؤالًا · ٤٥ دقيقة</button>`).join('');
  try{const last=JSON.parse(localStorage.getItem('qodrat-last-result'));if(last){const el=$('last');el.hidden=false;
   el.innerHTML=`<h2>آخر نتيجة</h2><p>${last.quant?'الكمي '+last.quant.pct+'٪ · ':''}${last.verbal?'اللفظي '+last.verbal.pct+'٪':''}${last.weak.length?' — ركّز على: '+last.weak.join('، '):''}</p>`}}catch(e){}}
+function startModel(n){const all=DATA.quant.concat(DATA.verbal);
+ const rot=all.slice((n-1)*5).concat(all.slice(0,(n-1)*5));
+ const qs2=rot.filter(q=>q.branch==='quant').slice(0,15).concat(rot.filter(q=>q.branch==='verbal').slice(0,15));
+ start(qs2,'model-'+n,45)}
 function startSkill(b,s){start(skills(b)[s],'skill:'+b+':'+s,Math.max(5,skills(b)[s].length*2))}
 function level(p){return p>=80?'متقدم':p>=55?'متوسط':'يحتاج تأسيسًا'}
 function start(list,m,mins){mode=m;qs=list.slice();i=0;ans=new Array(qs.length).fill(-1);left=mins*60;started=Date.now();
@@ -1166,7 +1171,7 @@ function finish(){clearInterval(timer);$('quiz').hidden=true;const r=$('result')
  const byBranch=agg('branch'),bySkill=agg('skill'),secs=Math.round((Date.now()-started)/1000);
  const weak=Object.entries(bySkill).filter(([,v])=>v.pct<55).map(([k])=>k);
  const totalOk=qs.filter((q,j)=>ans[j]===q.ans).length;
- send('results',{examId:mode,title:mode,branch:mode,skill:weak.join('،'),score:totalOk,total:qs.length,secs:secs,minutes:Math.round(secs/60)});
+ send('qodrat-results',{examId:mode,title:mode,branch:mode,skill:weak.join('،'),score:totalOk,total:qs.length,secs:secs,minutes:Math.round(secs/60)});
  try{localStorage.setItem('qodrat-last-result',JSON.stringify({mode,quant:byBranch.quant||null,verbal:byBranch.verbal||null,weak}))}catch(e){}
  r.innerHTML=`<div class="card"><h2>نتيجة ${student.name}</h2>
  ${byBranch.quant?`<p>🔢 الكمي: <b>${byBranch.quant.ok}/${byBranch.quant.total} (${byBranch.quant.pct}٪)</b> — ${level(byBranch.quant.pct)}</p><div class="bar"><i style="width:${byBranch.quant.pct}%"></i></div>`:''}

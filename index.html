@@ -2,24 +2,24 @@
 <title>قدرات معافر — مستر سعيد | تشخيصي وكمي ولفظي ونماذج كاملة</title>
 <meta name="description" content="سجّل بياناتك وابدأ اختبار تحديد المستوى في القدرات، ثم تدرّب على مهارات الكمي واللفظي مهارةً مهارة، وخذ نماذج كاملة محاكية لاختبار قياس.">
 <link rel="canonical" href="https://mostafa19811.github.io/Qodrat-Moafer-MR-Said/">
-<style>body{font-family:system-ui,sans-serif;background:#f4f7f5;color:#123;margin:0;padding:16px}.wrap{max-width:780px;margin:auto}
-.card{background:#fff;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.07)}h1{color:#0f3d2e}
-button{display:block;width:100%;padding:14px;margin:8px 0;border:2px solid #d7e3dc;border-radius:12px;background:#fff;font-size:1.05rem;cursor:pointer;text-align:right}
-button.sel{border-color:#0f3d2e;background:#e8f3ec}.cta{background:#0f3d2e;color:#fff;text-align:center;font-weight:800;border:none}
-.gold{background:#d4af37;color:#0f3d2e}.bar{height:12px;background:#e3eae6;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#0f3d2e}
-input,select{width:100%;padding:13px;margin:6px 0 12px;border:2px solid #d7e3dc;border-radius:12px;font-size:1.05rem;box-sizing:border-box}
+<style>body{font-family:system-ui,sans-serif;background:linear-gradient(180deg,#eaf5fa,#f7fbfd);color:#123;margin:0;padding:16px}.wrap{max-width:780px;margin:auto}
+.card{background:#fff;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 6px 22px rgba(20,80,107,.10);border-top:4px solid #e8c34a}h1{color:#14506b}
+button{display:block;width:100%;padding:14px;margin:8px 0;border:2px solid #cfe6f0;border-radius:12px;background:#fff;font-size:1.05rem;cursor:pointer;text-align:right}
+button.sel{border-color:#2e8fb5;background:#e3f2f9}.cta{background:linear-gradient(135deg,#14506b,#2e8fb5);color:#fff;box-shadow:0 6px 16px rgba(20,80,107,.25);text-align:center;font-weight:800;border:none}
+.gold{background:linear-gradient(135deg,#e8c34a,#c99700);color:#14506b}.bar{height:12px;background:#e3eae6;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2e8fb5,#e8c34a)}
+input,select{width:100%;padding:13px;margin:6px 0 12px;border:2px solid #cfe6f0;border-radius:12px;font-size:1.05rem;box-sizing:border-box}
 .err{color:#b00020;font-size:.9rem;min-height:1em}.muted{color:#567}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}</style></head>
-<body><main class="wrap"><h1>قدرات معافر — مستر سعيد</h1>
+<body><main class="wrap"><header style="text-align:center;padding:8px 0 2px"><img src="logo.png" alt="شعار أكاديمية معافر" style="max-width:min(420px,88vw);height:auto;border-radius:18px"><h1 style="margin:6px 0 2px">قدرات معافر — مستر سعيد</h1><p class="muted" style="margin:0 0 10px">اختبارات تدريبية تفاعلية في القدرات والتحصيلي</p></header>
 <div id="reg" class="card"><h2>بيانات الطالب</h2><p class="muted">اكتب بياناتك أولًا، وستصل إلى جدول المتابعة كما في اختبارات موهبة.</p>
 <label>الاسم الثلاثي</label><input id="nm" placeholder="الاسم الثلاثي"><div class="err" id="e-nm"></div>
 <label>رقم الجوال</label><input id="ph" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="05XXXXXXXX"><div class="err" id="e-ph"></div>
 <label>الصف الدراسي</label><select id="gr"><option value="">اختر الصف</option><option>الأول الثانوي</option><option>الثاني الثانوي</option><option>الثالث الثانوي</option></select><div class="err" id="e-gr"></div>
 <button class="cta" onclick="register()">حفظ البيانات والمتابعة</button></div>
 <div id="home" hidden><p id="hi" class="muted"></p><div class="grid">
-<div class="card"><h2>🧭 اختبار تحديد المستوى</h2><p>٢٠ سؤالًا بمهارات الكمي واللفظي، ونتيجة بمستوى كل قسم وكل مهارة.</p><button class="cta" onclick="start(DATA.diagnostic,'diagnostic',20)">ابدأ التشخيصي</button></div>
-<div class="card"><h2>📝 نماذج اختبارات كاملة</h2><p>نماذج متعددة محاكية كمي + لفظي بمؤقّت ونتيجة لكل قسم ومهارة.</p><div id="models"></div></div></div>
-<div class="card"><h2>🔢 قسم الكمي — اختر المهارة</h2><div id="quantSkills"></div></div>
-<div class="card"><h2>📖 قسم اللفظي — اختر المهارة</h2><div id="verbalSkills"></div></div>
+<div class="card"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2e8fb5" stroke-width="2" style="vertical-align:-4px"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 5-4-1 2-5z" fill="#e8c34a" stroke="none"/></svg> اختبار تحديد المستوى</h2><p>٢٠ سؤالًا بمهارات الكمي واللفظي، ونتيجة بمستوى كل قسم وكل مهارة.</p><button class="cta" onclick="start(DATA.diagnostic,'diagnostic',20)">ابدأ التشخيصي</button></div>
+<div class="card"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2e8fb5" stroke-width="2" style="vertical-align:-4px"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg> نماذج اختبارات كاملة</h2><p>نماذج متعددة محاكية كمي + لفظي بمؤقّت ونتيجة لكل قسم ومهارة.</p><div id="models"></div></div></div>
+<div class="card"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2e8fb5" stroke-width="2" style="vertical-align:-4px"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg> قسم الكمي — اختر المهارة</h2><div id="quantSkills"></div></div>
+<div class="card"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2e8fb5" stroke-width="2" style="vertical-align:-4px"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg> قسم اللفظي — اختر المهارة</h2><div id="verbalSkills"></div></div>
 <div class="card" id="last" hidden></div></div>
 <div id="quiz" hidden></div><div id="result" hidden></div></main>
 <script>
@@ -2751,8 +2751,8 @@ function finish(){clearInterval(timer);$('quiz').hidden=true;const r=$('result')
   localStorage.setItem('qodrat-skill-levels',JSON.stringify(lv))}catch(e){}
  try{localStorage.setItem('qodrat-last-result',JSON.stringify({mode,quant:byBranch.quant||null,verbal:byBranch.verbal||null,weak}))}catch(e){}
  r.innerHTML=`<div class="card"><h2>نتيجة ${student.name}</h2>
- ${byBranch.quant?`<p>🔢 الكمي: <b>${byBranch.quant.ok}/${byBranch.quant.total} (${byBranch.quant.pct}٪)</b> — ${level(byBranch.quant.pct)}</p><div class="bar"><i style="width:${byBranch.quant.pct}%"></i></div>`:''}
- ${byBranch.verbal?`<p>📖 اللفظي: <b>${byBranch.verbal.ok}/${byBranch.verbal.total} (${byBranch.verbal.pct}٪)</b> — ${level(byBranch.verbal.pct)}</p><div class="bar"><i style="width:${byBranch.verbal.pct}%"></i></div>`:''}
+ ${byBranch.quant?`<p><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2e8fb5" stroke-width="2" style="vertical-align:-4px"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg> الكمي: <b>${byBranch.quant.ok}/${byBranch.quant.total} (${byBranch.quant.pct}٪)</b> — ${level(byBranch.quant.pct)}</p><div class="bar"><i style="width:${byBranch.quant.pct}%"></i></div>`:''}
+ ${byBranch.verbal?`<p><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2e8fb5" stroke-width="2" style="vertical-align:-4px"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg> اللفظي: <b>${byBranch.verbal.ok}/${byBranch.verbal.total} (${byBranch.verbal.pct}٪)</b> — ${level(byBranch.verbal.pct)}</p><div class="bar"><i style="width:${byBranch.verbal.pct}%"></i></div>`:''}
  <h3>مستوى كل مهارة وما يحتاج تحسينًا</h3>${Object.entries(bySkill).map(([s,v])=>`<p><b>${s}</b>: ${v.ok}/${v.total} (${v.pct}٪) — ${level(v.pct)}<br><span class="muted">${needText(v.pct)} ${GUIDE[s]||''}</span></p>`).join('')}
  ${weak.length?`<p>مهارات تحتاج تركيزًا: <b>${weak.join('، ')}</b> — تجدها في قسمها بالصفحة الرئيسية.</p>`:''}
  <button class="cta" onclick="location.reload()">عودة للأقسام</button></div>

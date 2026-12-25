@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qodrat.moaferacademy.com/sitemap.xml
